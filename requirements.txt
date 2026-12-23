@@ -1,0 +1,9 @@
+numpy
+pandas
+geopandas
+shapely
+matplotlib
+requests
+pvlib
+osmnx
+pydeck
