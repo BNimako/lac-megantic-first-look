@@ -2,37 +2,39 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BNimako/lac-megantic-first-look/blob/main/lac_megantic_first_look.ipynb)
 
-I put this notebook together to get a feel for the downtown Lac-Mégantic microgrid using only public data. It is a sketch, not a model of the real system. Every input is tagged as measured, public or assumed, and the notebook ends with a table of where each one comes from.
+I wanted to get a feel for the downtown Lac-Mégantic microgrid before working with any real project data, so I pulled together what is publicly available: building footprints from OpenStreetMap, two days of the hourly load Hydro-Québec shows on its live page, and ERA5 weather. This is a rough first look, not a model of the system. The last table in the notebook lists every input and whether it was measured, taken from a public source, or assumed by me.
 
 ![Measured days](outputs/measured_day.png)
 
-## What it does
+## What's in the notebook
 
-1. **Buildings.** It takes the building footprints within 600 m of the rebuilt downtown from OpenStreetMap and extrudes them into a simple block model (LOD1). It uses the height or number of storeys where OpenStreetMap has them, and assumes two storeys where it does not. It also checks whether the sports centre roof is big enough for the 1,700 panels said to be on it.
-2. **Measured days.** Hydro-Québec publishes the last 24 hours of the microgrid on a live page. I copied two 24-hour windows by hand and compare the measured solar output with what the panels should have produced given the weather.
-3. **A year of solar.** It estimates the output of an 800 kW array from 2025 ERA5 weather with pvlib, then compares a winter week with a summer week, and each month with the measured winter load.
+1. The buildings within 600 m of the rebuilt downtown, extruded into a simple LOD1 block model. I also checked whether the sports centre roof is big enough for the 1,700 panels Hydro-Québec says are on it.
+2. The two days of measured load and solar I copied from Hydro-Québec's page, next to what the panels should have produced given the weather.
+3. An estimate of what 800 kW of panels would give over 2025, using pvlib and ERA5.
 
 ## What I found
 
-- Over the 48 hours I captured (20–21 and 22–23 December), the town centre drew about 807 kW on average, between 659 and 954 kW.
-- The load barely drops at night: about 720 kW between midnight and 5 am, against about 860 kW from 9 am to 5 pm. Most of the winter demand seems to come from heating and constant loads rather than opening hours.
+- Over the 48 hours I have (20–21 and 22–23 December), the town centre used about 807 kW on average. The lowest hour was 659 kW and the highest 954 kW.
+- The load hardly drops overnight. Between midnight and 5 am it averaged around 720 kW, compared with about 860 kW from 9 am to 5 pm. My guess is that most of the winter demand is heating and equipment that runs all the time, not people coming and going.
+- The panels gave almost nothing on either day, 3 kWh and 0.2 kWh in total. That surprised me, because the weather data suggest a few hundred kW should have been possible around midday. It could be snow on the panels, or the array was off, or the page doesn't report all of the solar. I can't tell from public data, but the team's records would show it.
+- OpenStreetMap doesn't have heights or storey counts for these buildings, so every block in the 3D model is an assumed two storeys. Proper heights would have to come from somewhere else, for example aerial LiDAR.
 
 ## Limits
 
-- The study area is a circle around downtown, not the real boundary of the roughly 30 buildings on the microgrid.
-- The live page shows only the last 24 hours, so the measured data covers two winter days.
-- The solar estimate ignores snow, shading and the two-sided panels on the fire station. Tilt, direction and losses are assumed.
-- There is no battery dispatch, no power flow and no building-by-building demand yet.
+- I used a 600 m circle around downtown because I don't have the real boundary of the roughly 30 buildings on the microgrid.
+- Hydro-Québec's page only shows the last 24 hours, so I only have the two days I copied.
+- The solar estimate ignores snow and shading, and the two-sided panels on the fire station. I assumed the tilt, direction and losses.
+- There's no battery, no power flow and no per-building demand yet.
 
 ## Next steps
 
-- Use the real building list and boundary.
-- Add snow losses, then a simple battery dispatch, then the network in pandapower.
-- Estimate demand by building from archetypes, as the Tools4Cities hub does.
+- A building-by-building demand estimate based on archetypes, the way the Tools4Cities hub does it, checked against the microgrid's measured history.
+- The real list of microgrid buildings and their actual heights.
+- Snow losses for the panels, then a simple battery model, then the network in pandapower.
 
 ## Running it
 
-Click the Colab badge above and choose *Runtime > Run all*. The notebook copies this repository to get the files in `data/`. If a file is missing it downloads it from the original source. `data/SOURCES.md` has the direct links if you prefer to download the files yourself.
+To run it, click the Colab badge above and choose *Runtime > Run all*. The notebook copies this repository to get the files in `data/`. If a file is missing it downloads it from the original source. `data/SOURCES.md` has the direct links if you prefer to download the files yourself.
 
 Outputs, including an interactive 3D map (`outputs/lac_megantic_3d.html`), are saved to `outputs/`.
 
