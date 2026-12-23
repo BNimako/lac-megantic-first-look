@@ -1,0 +1,20 @@
+item,value,status,source
+"Site centre, latitude",45.57778,public,"Wikipedia: location of the 2013 derailment, the centre of the rebuilt downtown"
+"Site centre, longitude",-70.885,public,"Wikipedia, as above"
+Study area radius (m),600,assumed,"a circle around downtown, not the real microgrid boundary"
+Solar capacity (kW),800,public,"Hydro-Québec: about 2,200 panels, close to 800 kW"
+Panels on the Centre sportif Mégantic,1700,public,Hydro-Québec microgrid tour page
+Battery storage (kWh),700,public,"Hydro-Québec press release, July 2021 (not used in the sums yet)"
+Panel tilt (degrees),15,assumed,a common tilt for panels on a flat roof
+Panel azimuth (degrees),180,assumed,all panels facing south
+System losses (share),0.14,assumed,"PVWatts default for wiring, inverter, soiling and mismatch"
+Power temperature coefficient (per °C),-0.004,assumed,typical for crystalline silicon
+Area of one panel (m²),1.8,assumed,"800 kW over 2,200 panels is about 360 W per panel"
+Height of one storey (m),3.5,assumed,rule of thumb
+Storeys when OpenStreetMap has no tag,2,assumed,"a guess for a small-town centre, to check against photos"
+Weather year for the annual estimate,2025,public,"ERA5 reanalysis, through Open-Meteo"
+Building footprints,515 buildings,public,OpenStreetMap contributors (ODbL)
+"Hourly consumption, solar, battery and grid","48 hours in 2 windows, 20 Dec 2026 to 23 Dec 2026",measured,"Hydro-Québec live-data page for the Lac-Mégantic microgrid, copied by hand"
+Hour labels on the live page,taken as the start of each hour,assumed,the page does not say
+Hourly weather for the year,"8,760 hours of 2025",public,ERA5 (Copernicus) through Open-Meteo
+Hourly weather for the measured day,2026-12-20 to 2026-12-24,public,"Open-Meteo weather model data, not ERA5"
